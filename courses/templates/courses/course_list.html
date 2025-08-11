@@ -1,0 +1,14 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+<h2>All Courses</h2>
+<ul>
+    {% for course in courses %}
+        <li>
+            <a href="{% url 'courses:course_detail' course.pk %}">{{ course.title }}</a>
+        </li>
+    {% empty %}
+        <li>No courses yet!</li>
+    {% endfor %}
+</ul>
+{% endblock %}
